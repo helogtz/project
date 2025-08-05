@@ -1,0 +1,253 @@
+**Estrutura Básica do Projeto:**
+
+```
+/projeto
+  ├── index.html
+  ├── style.css
+  ├── script.js
+```
+
+---
+
+### **2. Aplicar conceitos matemáticos para manipular e converter unidades de tempo**
+
+Um exemplo simples de manipulação de unidades de tempo seria converter segundos em minutos e horas. Podemos aplicar esse conceito usando **JavaScript**.
+
+**HTML (index.html):**
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Tempo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Conversor de Tempo</h1>
+    <div class="form">
+      <label for="seconds">Digite o tempo em segundos:</label>
+      <input type="number" id="seconds" placeholder="Exemplo: 3600">
+      <button onclick="converterTempo()">Converter</button>
+    </div>
+    <div class="result">
+      <p id="result"></p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+**CSS (style.css):**
+
+```css
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+h1 {
+  color: #333;
+}
+
+.form {
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+.result {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+```
+
+**JavaScript (script.js):**
+
+```javascript
+function converterTempo() {
+  const segundos = document.getElementById('seconds').value;
+  if (segundos <= 0 || isNaN(segundos)) {
+    alert("Por favor, insira um valor válido em segundos!");
+    return;
+  }
+  
+  const minutos = Math.floor(segundos / 60);
+  const horas = Math.floor(minutos / 60);
+  const restanteMinutos = minutos % 60;
+  const restanteSegundos = segundos % 60;
+
+  const resultado = `${horas} horas, ${restanteMinutos} minutos e ${restanteSegundos} segundos.`;
+  
+  document.getElementById('result').innerText = resultado;
+}
+```
+
+---
+
+### **3. Manipular a linguagem JavaScript para criar sites dinâmicos**
+
+Neste exemplo, estamos utilizando **JavaScript** para tornar o site dinâmico. Ao inserir um número de segundos no campo de entrada e clicar no botão de conversão, a função `converterTempo()` será executada. Ela irá realizar os cálculos e exibir o resultado em horas, minutos e segundos.
+
+**Como funciona?**
+
+* A função `converterTempo()` é chamada quando o usuário clica no botão.
+* O valor dos segundos é obtido do campo de entrada e verificado se é válido.
+* O cálculo é feito utilizando operações matemáticas (`Math.floor` para arredondar).
+* O resultado é exibido de forma dinâmica na página sem recarregar.
+
+---
+
+### **4. Utilizar conceitos de mobile-first para desenvolver um site responsivo**
+
+A abordagem **mobile-first** significa que o site será projetado inicialmente para dispositivos móveis e, em seguida, expandido para telas maiores, usando **media queries**. Isso garante que o site funcione bem em qualquer dispositivo, desde celulares até desktops.
+
+**Modificando o CSS para ser responsivo:**
+
+```css
+/* Estilos gerais para todos os dispositivos */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+h1 {
+  color: #333;
+}
+
+.form {
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+.result {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Mobile-first: Para telas menores que 600px */
+@media (max-width: 600px) {
+  .container {
+    padding: 10px;
+    max-width: 95%;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  input, button {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+
+/* Para telas grandes: Adicionar uma largura maior */
+@media (min-width: 601px) {
+  .container {
+    max-width: 600px;
+  }
+}
+```
+
+**Como funciona:**
+
+* **Mobile-first**: Começamos com os estilos básicos que são aplicados a todos os dispositivos, mas são especialmente otimizados para telas pequenas.
+* **Media Queries**: As regras dentro de `@media (max-width: 600px)` são aplicadas apenas em telas pequenas, como celulares, e adaptam o layout para se ajustar a essas dimensões. Para telas maiores, as regras dentro de `@media (min-width: 601px)` podem ser aplicadas para um layout mais espaçoso.
+
+---
+
+### **Resultado Final**
+
+Você terá um site responsivo que:
+
+1. Permite a conversão de segundos em horas, minutos e segundos.
+2. Possui uma interface simples e intuitiva, com CSS responsivo para funcionar bem em dispositivos móveis e desktops.
+3. É dinâmico, com a ajuda de JavaScript para interatividade e manipulação de dados.
+
